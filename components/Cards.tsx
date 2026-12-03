@@ -31,7 +31,7 @@ export function PromptCard(props: { title: string; category: string; models: str
   );
 }
 
-export function ToolCard(props: { title: string; category: string; type: string; accent: string; slug: string; href?: string; image?: string | null }) {
+export function ToolCard(props: { title: string; category: string; type: string; accent: string; slug: string; href?: string }) {
   return (
     <article className="tool-card" style={{ "--accent": props.accent } as React.CSSProperties}>
       <div className="tool-logo">{props.title.slice(0, 1)}</div>
@@ -42,7 +42,7 @@ export function ToolCard(props: { title: string; category: string; type: string;
   );
 }
 
-export function NewsCard(props: { title: string; summary: string; date: string; category: string; accent: string; slug: string; href?: string }) {
+export function NewsCard(props: { title: string; summary: string; date: string; category: string; accent: string; slug: string; href?: string; image?: string | null }) {
   return (
     <article className="news-card" style={{ "--accent": props.accent } as React.CSSProperties}>
       <div className="news-thumb">{props.image && <img className="cover-img" src={props.image} alt="" loading="lazy" />}<span>{props.category}</span></div>
