@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import type { CatalogItem } from "@/lib/catalog";
 import { sitePath } from "@/lib/sitePath";
+import ContentCollection from "@/components/ContentCollection";
 
 export function DirectoryPage({ title, description, section, items }: { title: string; description: string; section: string; items: CatalogItem[] }) {
   return (
@@ -12,15 +13,7 @@ export function DirectoryPage({ title, description, section, items }: { title: s
           <h1>{title}</h1>
           <p>{description}</p>
         </div>
-        <div className="catalog-list">
-          {items.map((item) => (
-            <article className="catalog-row" key={item.slug}>
-              <div><span className="catalog-category">{item.category}</span><h2>{item.title}</h2><p>{item.summary}</p></div>
-              <a className="btn btn-secondary" href={sitePath(`/${section}/${item.slug}/`)}>مشاهدهٔ جزئیات</a>
-            </article>
-          ))}
-          {items.length === 0 && <p className="empty-state">موردی برای نمایش پیدا نشد. عبارت دیگری جستجو کنید.</p>}
-        </div>
+        <ContentCollection section={section} fallbackItems={items} />
       </main>
       <Footer />
     </>

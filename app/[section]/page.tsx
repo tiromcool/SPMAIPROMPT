@@ -5,6 +5,7 @@ import { PromptCard, SectionHeader } from "@/components/Cards";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { sitePath } from "@/lib/sitePath";
+import LoginForm from "@/components/LoginForm";
 
 type Props = { params: Promise<{ section: string }> };
 
@@ -18,8 +19,23 @@ export function generateStaticParams() {
 
 export default async function SectionRoute({ params }: Props) {
   const { section } = await params;
-  if (section === "login" || section === "signup") {
-    return <InfoPage title={section === "login" ? "ورود به حساب کاربری" : "ساخت حساب کاربری"} body="ورود و ثبت‌نام در نسخهٔ فعلی فعال نیست؛ برای راه‌اندازی امن آن، اتصال سرویس احراز هویت و تنظیمات مالک سایت لازم است. هیچ فرم غیرفعال یا ثبت‌نام نمایشی ارائه نمی‌شود." />;
+  if (section === "login") {
+    return (
+      <>
+        <Header />
+        <main className="container auth-page">
+          <section className="auth-card">
+            <h1>ورود مدیر</h1>
+            <p>با حساب مدیریتی سایت وارد شوید تا محتوای پرامپت‌ورس را مدیریت کنید.</p>
+            <LoginForm />
+          </section>
+        </main>
+        <Footer />
+      </>
+    );
+  }
+  if (section === "signup") {
+    return <InfoPage title="ساخت حساب کاربری" body="ثبت‌نام عمومی غیرفعال است. حساب‌های مدیریتی را مالک سایت از پنل Supabase ایجاد و مجوزدهی می‌کند." />;
   }
   if (section === "about" || section === "contact" || section === "privacy" || section === "terms") {
     const copy = infoCopy[section];

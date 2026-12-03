@@ -1,0 +1,77 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import type { CatalogItem } from "@/lib/catalog";
+import { getSupabaseClient, type ContentKind, type ContentRecord } from "@/lib/supabase";
+import { sitePath } from "@/lib/sitePath";
+import { NewsCard, PromptCard, ToolCard } from "@/components/Cards";
+
+const accents = ["#8b5cf6", "#06b6d4", "#10b981", "#f97316", "#ec4899"];
+const contentKinds = new Set<ContentKind>(["prompts", "tools", "agents", "news", "discoveries", "articles"]);
+
+export default function ContentCollection({ section, fallbackItems }: { section: string; fallbackItems: CatalogItem[] }) {
+  const client = getSupabaseClient();
+  const [items, setItems] = useState<ContentRecord[]>([]);
+  const [loading, setLoading] = useState(Boolean(client));
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!client || !contentKinds.has(section as ContentKind)) {
+      setLoading(false);
+      return;
+    }
+    let active = true;
+    client.from("content_items").select("*").eq("type", section).eq("status", "published").order("published_at", { ascending: false })
+      .then(({ data, error: queryError }) => {
+        if (!active) return;
+        if (queryError) setError(`محتوای پایگاه داده بارگذاری نشد: ${queryError.message}`);
+        else setItems((data ?? []) as ContentRecord[]);
+        setLoading(false);
+      });
+    return () => { active = false; };
+  }, [client, section]);
+
+  if (!client || (!loading && items.length === 0)) {
+    return (
+      <>
+        {error && <p className="form-message" role="alert">{error} نمونه‌های نمایشی پایین صفحه هستند.</p>}
+        <FallbackItems section={section} items={fallbackItems} />
+      </>
+    );
+  }
+  if (loading) return <p className="empty-state" aria-live="polite">در حال بارگذاری محتوا…</p>;
+
+  return (
+    <div className={section === "tools" ? "card-grid tool-grid" : section === "news" ? "card-grid news-grid" : section === "prompts" ? "card-grid prompt-grid" : "catalog-list"}>
+      {items.map((item, index) => {
+        const href = sitePath(`/content/?type=${item.type}&slug=${encodeURIComponent(item.slug)}`);
+        if (item.type === "tools") return <ToolCard key={item.id} title={item.title} category={item.category} type="منتشرشده" accent={accents[index % accents.length]} slug={item.slug} href={href} />;
+        if (item.type === "news") return <NewsCard key={item.id} title={item.title} summary={item.summary} category={item.category} date={item.published_at ? new Intl.DateTimeFormat("fa-IR", { dateStyle: "medium" }).format(new Date(item.published_at)) : ""} accent={accents[index % accents.length]} slug={item.slug} href={href} />;
+        if (item.type === "prompts") return <PromptCard key={item.id} title={item.title} category={item.category} models={item.tags.slice(0, 3)} views="—" copies="—" accent={accents[index % accents.length]} slug={item.slug} />;
+        return <article className="catalog-row" key={item.id}><div><span className="catalog-category">{item.category || "مطلب"}</span><h2>{item.title}</h2><p>{item.summary}</p></div><a className="btn btn-secondary" href={href}>مشاهدهٔ جزئیات</a></article>;
+      })}
+      {error && <p className="form-message" role="alert">{error}</p>}
+    </div>
+  );
+}
+
+function FallbackItems({ section, items }: { section: string; items: CatalogItem[] }) {
+  if (items.length === 0) return <p className="empty-state">هنوز محتوای منتشرشده‌ای در این بخش نیست.</p>;
+  if (section === "prompts") {
+    return (
+      <div className="card-grid prompt-grid">
+        {items.map((item, index) => <PromptCard key={item.slug} title={item.title} category={item.category} models={["ChatGPT", "Claude"]} views="—" copies="—" accent={accents[index % accents.length]} />)}
+      </div>
+    );
+  }
+  return (
+    <div className="catalog-list">
+      {items.map((item) => (
+        <article className="catalog-row" key={item.slug}>
+          <div><span className="catalog-category">{item.category}</span><h2>{item.title}</h2><p>{item.summary}</p></div>
+          <a className="btn btn-secondary" href={sitePath(`/${section}/${item.slug}/`)}>مشاهدهٔ جزئیات</a>
+        </article>
+      ))}
+    </div>
+  );
+}

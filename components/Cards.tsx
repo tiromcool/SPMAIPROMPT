@@ -10,7 +10,7 @@ export function SectionHeader({ eyebrow, title, link }: { eyebrow: string; title
   );
 }
 
-export function PromptCard(props: { title: string; category: string; models: string[]; views: string; copies: string; accent: string }) {
+export function PromptCard(props: { title: string; category: string; models: string[]; views: string; copies: string; accent: string; slug?: string }) {
   return (
     <article className="prompt-card" style={{ "--accent": props.accent } as React.CSSProperties}>
       <div className="prompt-cover">
@@ -25,24 +25,24 @@ export function PromptCard(props: { title: string; category: string; models: str
           <span><Eye size={15} /> {props.views}</span>
           <span><Copy size={15} /> {props.copies}</span>
         </div>
-        <a className="card-action" href={sitePath("/prompts/market-analysis/")}>مشاهده پرامپت <ArrowLeft size={16} /></a>
+        <a className="card-action" href={sitePath(props.slug ? `/content/?type=prompts&slug=${encodeURIComponent(props.slug)}` : "/prompts/market-analysis/")}>مشاهده پرامپت <ArrowLeft size={16} /></a>
       </div>
     </article>
   );
 }
 
-export function ToolCard(props: { title: string; category: string; type: string; accent: string; slug: string }) {
+export function ToolCard(props: { title: string; category: string; type: string; accent: string; slug: string; href?: string }) {
   return (
     <article className="tool-card" style={{ "--accent": props.accent } as React.CSSProperties}>
       <div className="tool-logo">{props.title.slice(0, 1)}</div>
       <div className="tool-info"><h3>{props.title}</h3><p>{props.category}</p></div>
       <span className="price-badge">{props.type}</span>
-      <a href={sitePath(`/tools/${props.slug}/`)} aria-label={`مشاهده ${props.title}`}><ExternalLink size={17} /></a>
+      <a href={props.href ?? sitePath(`/tools/${props.slug}/`)} aria-label={`مشاهده ${props.title}`}><ExternalLink size={17} /></a>
     </article>
   );
 }
 
-export function NewsCard(props: { title: string; summary: string; date: string; category: string; accent: string; slug: string }) {
+export function NewsCard(props: { title: string; summary: string; date: string; category: string; accent: string; slug: string; href?: string }) {
   return (
     <article className="news-card" style={{ "--accent": props.accent } as React.CSSProperties}>
       <div className="news-thumb"><span>{props.category}</span></div>
@@ -50,7 +50,7 @@ export function NewsCard(props: { title: string; summary: string; date: string; 
         <time>{props.date}</time>
         <h3>{props.title}</h3>
         <p>{props.summary}</p>
-        <a href={sitePath(`/news/${props.slug}/`)}>ادامه مطلب <ArrowLeft size={16} /></a>
+        <a href={props.href ?? sitePath(`/news/${props.slug}/`)}>ادامه مطلب <ArrowLeft size={16} /></a>
       </div>
     </article>
   );

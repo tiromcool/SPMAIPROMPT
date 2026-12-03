@@ -2,6 +2,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { PromptCard, SectionHeader } from "@/components/Cards";
 import { sitePath } from "@/lib/sitePath";
+import ContentCollection from "@/components/ContentCollection";
+import type { CatalogItem } from "@/lib/catalog";
 
 const prompts = [
   { title: "تحلیل هوشمند بازار هدف", category: "مارکتینگ", models: ["ChatGPT", "Claude"], views: "۱۲ هزار", copies: "۳۴۰", accent: "#8b5cf6" },
@@ -11,6 +13,13 @@ const prompts = [
   { title: "تحقیق پیشرفته و مقایسه منابع", category: "پژوهش", models: ["Perplexity", "Gemini"], views: "۶.۹ هزار", copies: "۱۵۶", accent: "#06b6d4" },
   { title: "ساخت سناریو تولید ویدیو", category: "ویدیو", models: ["Sora", "Veo"], views: "۵.۳ هزار", copies: "۱۴۳", accent: "#ef4444" },
 ];
+const fallbackItems: CatalogItem[] = prompts.map((item, index) => ({
+  slug: `sample-prompt-${index + 1}`,
+  title: item.title,
+  category: item.category,
+  summary: `پرامپت نمونه برای ${item.category}`,
+  details: [],
+}));
 
 export default function PromptsPage() {
   return (
@@ -26,7 +35,7 @@ export default function PromptsPage() {
           <button className="active">همه</button><button>نوشتن</button><button>برنامه‌نویسی</button><button>مارکتینگ</button><button>تصویر</button><button>ویدیو</button>
         </div>
         <SectionHeader eyebrow="کتابخانه" title="همه پرامپت‌ها" link={sitePath("/prompts/")} />
-        <div className="card-grid prompt-grid">{prompts.map((item) => <PromptCard key={item.title} {...item} />)}</div>
+        <ContentCollection section="prompts" fallbackItems={fallbackItems} />
       </main>
       <Footer />
     </>
