@@ -31,10 +31,10 @@ export function PromptCard(props: { title: string; category: string; models: str
   );
 }
 
-export function ToolCard(props: { title: string; category: string; type: string; accent: string; slug: string; href?: string }) {
+export function ToolCard(props: { title: string; category: string; type: string; accent: string; slug: string; href?: string; image?: string | null }) {
   return (
     <article className="tool-card" style={{ "--accent": props.accent } as React.CSSProperties}>
-      <div className="tool-logo">{props.title.slice(0, 1)}</div>
+      <div className={`tool-logo${props.image ? " has-image" : ""}`}>{props.image ? <img className="cover-img" src={props.image} alt="" loading="lazy" /> : props.title.slice(0, 1)}</div>
       <div className="tool-info"><h3>{props.title}</h3><p>{props.category}</p></div>
       <span className="price-badge">{props.type}</span>
       <a href={props.href ?? sitePath(`/tools/${props.slug}/`)} aria-label={`مشاهده ${props.title}`}><ExternalLink size={17} /></a>

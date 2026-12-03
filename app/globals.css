@@ -311,3 +311,8 @@ button { cursor: pointer; }
 .cover-img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .prompt-cover .cover-img, .news-thumb .cover-img { position: absolute; inset: 0; }
 .content-hero { width: 100%; height: auto; border-radius: 14px; margin: 26px 0; border: 1px solid var(--border); }
+.tool-logo.has-image { padding: 0; overflow: hidden; }
+.tool-logo .cover-img { border-radius: inherit; }
+.catalog-thumb { width: 168px; height: 94px; object-fit: cover; border-radius: 12px; flex: 0 0 auto; }
+.catalog-row-body { flex: 1; min-width: 0; }
+@media (max-width: 700px) { .catalog-thumb { width: 100%; height: 150px; } }

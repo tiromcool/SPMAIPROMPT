@@ -45,10 +45,10 @@ export default function ContentCollection({ section, fallbackItems }: { section:
     <div className={section === "tools" ? "card-grid tool-grid" : section === "news" ? "card-grid news-grid" : section === "prompts" ? "card-grid prompt-grid" : "catalog-list"}>
       {items.map((item, index) => {
         const href = sitePath(`/content/?type=${item.type}&slug=${encodeURIComponent(item.slug)}`);
-        if (item.type === "tools") return <ToolCard key={item.id} title={item.title} category={item.category} type="منتشرشده" accent={accents[index % accents.length]} slug={item.slug} href={href} />;
+        if (item.type === "tools") return <ToolCard key={item.id} title={item.title} category={item.category} type="منتشرشده" accent={accents[index % accents.length]} slug={item.slug} href={href} image={item.cover_image} />;
         if (item.type === "news") return <NewsCard key={item.id} title={item.title} summary={item.summary} category={item.category} date={item.published_at ? new Intl.DateTimeFormat("fa-IR", { dateStyle: "medium" }).format(new Date(item.published_at)) : ""} accent={accents[index % accents.length]} slug={item.slug} href={href} image={item.cover_image} />;
         if (item.type === "prompts") return <PromptCard key={item.id} title={item.title} category={item.category} models={item.tags.slice(0, 3)} views="—" copies="—" accent={accents[index % accents.length]} slug={item.slug} image={item.cover_image} />;
-        return <article className="catalog-row" key={item.id}><div><span className="catalog-category">{item.category || "مطلب"}</span><h2>{item.title}</h2><p>{item.summary}</p></div><a className="btn btn-secondary" href={href}>مشاهدهٔ جزئیات</a></article>;
+        return <article className="catalog-row" key={item.id}>{item.cover_image && <img className="catalog-thumb" src={item.cover_image} alt="" loading="lazy" />}<div className="catalog-row-body"><span className="catalog-category">{item.category || "مطلب"}</span><h2>{item.title}</h2><p>{item.summary}</p></div><a className="btn btn-secondary" href={href}>مشاهدهٔ جزئیات</a></article>;
       })}
       {error && <p className="form-message" role="alert">{error}</p>}
     </div>
