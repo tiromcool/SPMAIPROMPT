@@ -22,6 +22,7 @@ export type ContentRecord = {
   summary: string;
   category: string;
   body: string;
+  cover_image: string | null;
   status: "draft" | "published";
   featured: boolean;
   tags: string[];

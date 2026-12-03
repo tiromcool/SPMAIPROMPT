@@ -10,6 +10,7 @@ type Draft = {
   title: string;
   slug: string;
   summary: string;
+  cover_image: string;
   category: string;
   body: string;
   status: "draft" | "published";
@@ -18,7 +19,7 @@ type Draft = {
 };
 
 const emptyDraft: Draft = {
-  type: "articles", title: "", slug: "", summary: "", category: "", body: "", status: "draft", featured: false, tags: "",
+  type: "articles", title: "", slug: "", summary: "", cover_image: "", category: "", body: "", status: "draft", featured: false, tags: "",
 };
 
 const typeNames: Record<ContentKind, string> = {
@@ -108,6 +109,7 @@ export default function AdminDashboard() {
       slug: draft.slug.trim() || slugFromTitle(draft.title),
       summary: draft.summary.trim(),
       category: draft.category.trim(),
+      cover_image: draft.cover_image.trim() || null,
       body: draft.body,
       status: draft.status,
       featured: draft.featured,
@@ -132,7 +134,7 @@ export default function AdminDashboard() {
 
   const edit = (item: ContentRecord) => {
     setEditing(item.id);
-    setDraft({ ...item, tags: item.tags.join(", ") });
+    setDraft({ ...item, cover_image: item.cover_image ?? "", tags: item.tags.join(", ") });
     setMessage("");
     setError("");
   };
@@ -179,6 +181,7 @@ export default function AdminDashboard() {
             <label>عنوان<input required maxLength={180} value={draft.title} onChange={(event) => setDraft({ ...draft, title: event.target.value, slug: draft.slug || slugFromTitle(event.target.value) })} /></label>
             <label>نشانی (slug)<input required pattern="[a-z0-9]+(-[a-z0-9]+)*" value={draft.slug} onChange={(event) => setDraft({ ...draft, slug: event.target.value })} /><small>فقط حروف لاتین کوچک، عدد و خط تیره؛ برای لینک صفحه استفاده می‌شود.</small></label>
             <label>خلاصه<input maxLength={500} value={draft.summary} onChange={(event) => setDraft({ ...draft, summary: event.target.value })} /></label>
+            <label>نشانی تصویر کاور<input dir="ltr" value={draft.cover_image} onChange={(event) => setDraft({ ...draft, cover_image: event.target.value })} placeholder="https://..." /><small>اختیاری؛ نشانی کامل تصویر با نسبت ۱۶:۹.</small></label>
             <div className="form-row">
               <label>دسته‌بندی<input value={draft.category} onChange={(event) => setDraft({ ...draft, category: event.target.value })} /></label>
               <label>برچسب‌ها<input value={draft.tags} onChange={(event) => setDraft({ ...draft, tags: event.target.value })} placeholder="با ویرگول جدا کنید" /></label>

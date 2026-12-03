@@ -50,6 +50,7 @@ export default function ContentDetailClient() {
             <span className="catalog-category">{item.category || typeNames[item.type]}</span>
             <h1>{item.title}</h1>
             <p className="catalog-summary">{item.summary}</p>
+            {item.cover_image && <img className="content-hero" src={item.cover_image} alt="" />}
             {item.tags.length > 0 && <div className="model-row">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>}
             {item.type === "prompts" && item.body
               ? <PromptActions promptText={item.body} title={item.title} />

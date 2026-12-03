@@ -10,11 +10,11 @@ export function SectionHeader({ eyebrow, title, link }: { eyebrow: string; title
   );
 }
 
-export function PromptCard(props: { title: string; category: string; models: string[]; views: string; copies: string; accent: string; slug?: string }) {
+export function PromptCard(props: { title: string; category: string; models: string[]; views: string; copies: string; accent: string; slug?: string; image?: string | null }) {
   return (
     <article className="prompt-card" style={{ "--accent": props.accent } as React.CSSProperties}>
       <div className="prompt-cover">
-        <div className="prompt-orbit"><span>AI</span></div>
+        {props.image ? <img className="cover-img" src={props.image} alt="" loading="lazy" /> : <div className="prompt-orbit"><span>AI</span></div>}
         <span className="category-badge">{props.category}</span>
         <button className="bookmark-btn" aria-label="نشانک"><Bookmark size={18} /></button>
       </div>
@@ -31,7 +31,7 @@ export function PromptCard(props: { title: string; category: string; models: str
   );
 }
 
-export function ToolCard(props: { title: string; category: string; type: string; accent: string; slug: string; href?: string }) {
+export function ToolCard(props: { title: string; category: string; type: string; accent: string; slug: string; href?: string; image?: string | null }) {
   return (
     <article className="tool-card" style={{ "--accent": props.accent } as React.CSSProperties}>
       <div className="tool-logo">{props.title.slice(0, 1)}</div>
@@ -45,7 +45,7 @@ export function ToolCard(props: { title: string; category: string; type: string;
 export function NewsCard(props: { title: string; summary: string; date: string; category: string; accent: string; slug: string; href?: string }) {
   return (
     <article className="news-card" style={{ "--accent": props.accent } as React.CSSProperties}>
-      <div className="news-thumb"><span>{props.category}</span></div>
+      <div className="news-thumb">{props.image && <img className="cover-img" src={props.image} alt="" loading="lazy" />}<span>{props.category}</span></div>
       <div className="news-body">
         <time>{props.date}</time>
         <h3>{props.title}</h3>
