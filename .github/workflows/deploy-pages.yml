@@ -5,6 +5,8 @@ on:
     branches:
       - tiromcool-promptverse-ai-hub
   workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * *"
 
 permissions:
   contents: read

@@ -1,9 +1,11 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import FeaturedSlider from "@/components/FeaturedSlider";
+import YouTubeShowcase from "@/components/YouTubeShowcase";
 import { PromptCard, ToolCard, NewsCard, SectionHeader } from "@/components/Cards";
 import Footer from "@/components/Footer";
 import { sitePath } from "@/lib/sitePath";
+import { getYouTubeVideos } from "@/lib/youtube";
 
 const prompts = [
   { title: "تحلیل هوشمند بازار هدف", category: "مارکتینگ", models: ["ChatGPT", "Claude"], views: "۱۲ هزار", copies: "۳۴۰", accent: "#8b5cf6", icon: "target" },
@@ -23,7 +25,9 @@ const news = [
   { title: "آشنایی با ابزارهای تولید ویدیوی هوش مصنوعی", summary: "معیارهایی برای بررسی ابزارهای ساخت ویدیو از متن یا تصویر.", date: "۲۷ آبان ۱۴۰۵", category: "ویدیو", accent: "#ef4444", slug: "ai-video-tools" },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const youtubeVideos = await getYouTubeVideos(8);
+
   return (
     <>
       <Header />
@@ -31,6 +35,8 @@ export default function Home() {
         <Hero />
         <div className="container">
           <FeaturedSlider />
+
+          <YouTubeShowcase videos={youtubeVideos} />
 
           <section className="section">
             <SectionHeader eyebrow="پرامپت‌های منتخب" title="پرکاربردترین پرامپت‌ها" link={sitePath("/prompts/")} />
