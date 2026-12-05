@@ -20,9 +20,9 @@ const tools = [
 ];
 
 const news = [
+  { title: "مانع اصلی گسترش مهارنشدنی هوش مصنوعی: پرداخت هزینهٔ محاسبات", summary: "پژوهشگران می‌گویند سد اصلی جلوگیری از گسترش عامل‌های سرکش هوش مصنوعی، سخت‌بودن دسترسی آن‌ها به پول و توان محاسباتی است.", date: "۱۳ آذر ۱۴۰۵", category: "زیرساخت", accent: "#f97316", slug: "ai-agents-compute-bottleneck", image: "/news/ai-agents-compute-bottleneck.svg" },
   { title: "تی‌اس‌ام‌سی ۱۰۰ میلیارد دلار دیگر در آریزونا سرمایه‌گذاری می‌کند", summary: "غول تراشه‌سازی تایوانی در مراسم آغاز ساخت پنجمین کارخانهٔ خود در آریزونا، ۱۰۰ میلیارد دلار سرمایه‌گذاری تازه اعلام کرد.", date: "۱۳ آذر ۱۴۰۵", category: "زیرساخت", accent: "#f97316", slug: "tsmc-arizona-100b", image: "/news/tsmc-arizona-100b.svg" },
   { title: "انویدیا در گزارش تأخیری به تنظیم‌گر، مدیریت ارشد خود را مقصر دانست", summary: "انویدیا گزارش سود سه‌ماههٔ خود را با تأخیر فرستاد و در آن نوشت مدیران ارشد «لحن مناسب از بالا» را تعیین نکرده‌اند.", date: "۱۳ آذر ۱۴۰۵", category: "مدل‌ها", accent: "#06b6d4", slug: "nvidia-sec-filing-huang", image: "/news/nvidia-sec-filing-huang.svg" },
-  { title: "محقق مستقل می‌گوید OpenAI دسترسی وعده‌داده برای ارزیابی ایمنی را محدود کرده", summary: "رئیس تحقیقات Apollo Research می‌گوید OpenAI دامنهٔ ارزیابی مستقل را به «یک بخش از آموزش یک مدل» محدود کرده است.", date: "۱۳ آذر ۱۴۰۵", category: "ایمنی", accent: "#ef4444", slug: "openai-evaluators-access", image: "/news/openai-evaluators-access.svg" },
 ];
 
 export default async function Home() {
