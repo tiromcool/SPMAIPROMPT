@@ -20,9 +20,9 @@ const tools = [
 ];
 
 const news = [
+  { title: "درآمد سالانهٔ OpenAI روی ۵۰ میلیارد دلار متوقف شد", summary: "منابع خبری می‌گویند درآمد سالانهٔ OpenAI پایان نوامبر حدود ۵۰ میلیارد دلار بوده؛ همان سطح اواخر سپتامبر.", date: "۱۴ آذر ۱۴۰۵", category: "استارتاپ", accent: "#f97316", slug: "openai-revenue-50b", image: "/news/openai-revenue-50b.svg" },
   { title: "مدل‌های نسل بعدی؛ تغییر روند توسعه هوش مصنوعی", summary: "نگاهی به آخرین پیشرفت‌ها در مدل‌های چندوجهی و عوامل هوش مصنوعی.", date: "۲۹ آبان ۱۴۰۵", category: "مدل‌ها", accent: "#f97316", slug: "ai-models-overview" },
   { title: "عامل‌های هوش مصنوعی وارد محیط کار شدند", summary: "چگونه ایجنت‌های مستقل گردش کارهای پیچیده را تغییر می‌دهند؟", date: "۲۸ آبان ۱۴۰۵", category: "ایجنت‌ها", accent: "#06b6d4", slug: "agents-at-work" },
-  { title: "آشنایی با ابزارهای تولید ویدیوی هوش مصنوعی", summary: "معیارهایی برای بررسی ابزارهای ساخت ویدیو از متن یا تصویر.", date: "۲۷ آبان ۱۴۰۵", category: "ویدیو", accent: "#ef4444", slug: "ai-video-tools" },
 ];
 
 export default async function Home() {
