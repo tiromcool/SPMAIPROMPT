@@ -92,6 +92,15 @@ function FallbackItems({ section, items }: { section: string; items: CatalogItem
       </div>
     );
   }
+  if (section === "news") {
+    return (
+      <div className="card-grid news-grid">
+        {items.map((item, index) => (
+          <NewsCard key={item.slug} title={item.title} summary={item.summary} category={item.category} date={item.date ?? "—"} accent={accents[index % accents.length]} slug={item.slug} image={item.image ? sitePath(item.image) : null} />
+        ))}
+      </div>
+    );
+  }
   return (
     <div className="catalog-list">
       {items.map((item) => (

@@ -30,6 +30,7 @@ export function DetailPage({ section, item }: { section: string; item: CatalogIt
           <span className="catalog-category">{item.category}</span>
           <h1>{item.title}</h1>
           <p className="catalog-summary">{item.summary}</p>
+          {item.image && <img className="detail-cover cover-img" src={sitePath(item.image)} alt={item.title} />}
           <h2>دربارهٔ این موضوع</h2>
           <ul>{item.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
           <a className="btn btn-secondary" href={sitePath(`/${section}/`)}>بازگشت به فهرست</a>

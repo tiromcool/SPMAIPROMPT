@@ -4,6 +4,8 @@ export type CatalogItem = {
   category: string;
   summary: string;
   details: string[];
+  date?: string;
+  image?: string;
 };
 
 export const catalog = {
