@@ -1,9 +1,11 @@
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PromptActions from "@/components/PromptActions";
 import { sitePath } from "@/lib/sitePath";
 import { prompts } from "@/lib/prompts";
+import { absoluteUrl, SITE_NAME } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -13,10 +15,45 @@ export function generateStaticParams() {
   return prompts.map((item) => ({ slug: item.slug }));
 }
 
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const item = prompts.find((entry) => entry.slug === slug);
+  if (!item) return {};
+  const title = `${item.title} | ${SITE_NAME}`;
+  const description = item.meta ?? item.summary;
+  const url = absoluteUrl(`/prompts/${slug}/`);
+  return {
+    title,
+    description,
+    keywords: item.keywords,
+    alternates: { canonical: url },
+    openGraph: {
+      title,
+      description,
+      url,
+      type: "article",
+      locale: "fa_IR",
+      images: item.image ? [{ url: absoluteUrl(item.image), alt: item.title }] : undefined,
+    },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
+
 export default async function PromptDetail({ params }: Props) {
   const { slug } = await params;
   const item = prompts.find((entry) => entry.slug === slug);
   if (!item) notFound();
+  const pageUrl = absoluteUrl(`/prompts/${slug}/`);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: item.title,
+    description: item.meta ?? item.summary,
+    inLanguage: "fa",
+    url: pageUrl,
+    image: item.image ? absoluteUrl(item.image) : undefined,
+    publisher: { "@type": "Organization", name: SITE_NAME },
+  };
 
   return (
     <>
@@ -42,6 +79,7 @@ export default async function PromptDetail({ params }: Props) {
           </aside>
         </div>
       </main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Footer />
     </>
   );

@@ -239,6 +239,8 @@ button { cursor: pointer; }
 .catalog-detail h1 { font-family: "Estedad", "Vazirmatn", sans-serif; font-size: clamp(28px, 4vw, 42px); }
 .catalog-detail h2 { margin-top: 32px; }
 .catalog-summary, .catalog-detail li { color: var(--muted); line-height: 2; }
+.catalog-body { margin: 26px 0 30px; }
+.catalog-body p { color: var(--muted); line-height: 2.1; margin: 0 0 18px; }
 .catalog-detail ul { padding-inline-start: 22px; margin-bottom: 30px; }
 .catalog-detail li { padding-inline-start: 6px; margin: 8px 0; }
 .empty-state { color: var(--muted); text-align: center; padding: 40px 12px; border: 1px dashed var(--border); border-radius: 14px; }

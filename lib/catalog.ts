@@ -6,6 +6,8 @@ export type CatalogItem = {
   details: string[];
   date?: string;
   image?: string;
+  meta?: string;
+  keywords?: string[];
 };
 
 export const catalog = {

@@ -8,6 +8,8 @@ export type PromptItem = {
   date?: string;
   image?: string;
   models?: string[];
+  meta?: string;
+  keywords?: string[];
 };
 
 export const prompts: PromptItem[] = [

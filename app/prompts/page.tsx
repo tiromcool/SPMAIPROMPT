@@ -3,8 +3,16 @@ import Footer from "@/components/Footer";
 import { PromptCard } from "@/components/Cards";
 import { sitePath } from "@/lib/sitePath";
 import { prompts } from "@/lib/prompts";
+import { absoluteUrl } from "@/lib/seo";
 
 const accents = ["#8b5cf6", "#06b6d4", "#f59e0b", "#ec4899", "#10b981"];
+
+export const metadata = {
+  title: "کتابخانهٔ پرامپت‌های فارسی | پرامپت‌ورس",
+  description: "پرامپت‌های آماده و حرفه‌ای فارسی برای محتوا، بازاریابی، پژوهش، آموزش و ویرایش؛ همراه متن کامل و راهنمای استفاده.",
+  alternates: { canonical: absoluteUrl("/prompts/") },
+  keywords: ["پرامپت فارسی", "پرامپت آماده", "کتابخانه پرامپت", "هوش مصنوعی فارسی"],
+};
 
 export default function PromptsPage() {
   return (

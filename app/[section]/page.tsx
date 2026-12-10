@@ -1,15 +1,28 @@
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import { catalog, infoCopy, sectionCopy } from "@/lib/catalog";
 import { DirectoryPage, InfoPage } from "@/components/CatalogPages";
 import { PromptCard, SectionHeader } from "@/components/Cards";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { sitePath } from "@/lib/sitePath";
+import { absoluteUrl } from "@/lib/seo";
 import LoginForm from "@/components/LoginForm";
 
 type Props = { params: Promise<{ section: string }> };
 
 const staticSections = ["tools", "agents", "news", "discoveries", "articles", "about", "contact", "privacy", "terms", "login", "signup"];
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { section } = await params;
+  const copy = sectionCopy[section];
+  if (!copy) return {};
+  return {
+    title: `${copy.title} | پرامپت‌ورس`,
+    description: copy.description,
+    alternates: { canonical: absoluteUrl(`/${section}/`) },
+  };
+}
 
 export const dynamicParams = false;
 

@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import type { CatalogItem } from "@/lib/catalog";
 import { sitePath } from "@/lib/sitePath";
+import { absoluteUrl, SITE_NAME } from "@/lib/seo";
 import ContentCollection from "@/components/ContentCollection";
 
 export function DirectoryPage({ title, description, section, items }: { title: string; description: string; section: string; items: CatalogItem[] }) {
@@ -21,6 +22,17 @@ export function DirectoryPage({ title, description, section, items }: { title: s
 }
 
 export function DetailPage({ section, item }: { section: string; item: CatalogItem }) {
+  const pageUrl = absoluteUrl(`/${section}/${item.slug}/`);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: item.title,
+    description: item.meta ?? item.summary,
+    inLanguage: "fa",
+    url: pageUrl,
+    image: item.image ? absoluteUrl(item.image) : undefined,
+    publisher: { "@type": "Organization", name: SITE_NAME },
+  };
   return (
     <>
       <Header />
@@ -31,11 +43,11 @@ export function DetailPage({ section, item }: { section: string; item: CatalogIt
           <h1>{item.title}</h1>
           <p className="catalog-summary">{item.summary}</p>
           {item.image && <img className="detail-cover cover-img" src={sitePath(item.image)} alt={item.title} />}
-          <h2>دربارهٔ این موضوع</h2>
-          <ul>{item.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
+          <div className="catalog-body">{item.details.map((detail) => <p key={detail}>{detail}</p>)}</div>
           <a className="btn btn-secondary" href={sitePath(`/${section}/`)}>بازگشت به فهرست</a>
         </article>
       </main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Footer />
     </>
   );
