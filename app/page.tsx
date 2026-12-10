@@ -20,9 +20,9 @@ const tools = [
 ];
 
 const news = [
-  { title: "مانع اصلی گسترش مهارنشدنی هوش مصنوعی: پرداخت هزینهٔ محاسبات", summary: "پژوهشگران می‌گویند سد اصلی جلوگیری از گسترش عامل‌های سرکش هوش مصنوعی، سخت‌بودن دسترسی آن‌ها به پول و توان محاسباتی است.", date: "۱۳ آذر ۱۴۰۵", category: "زیرساخت", accent: "#f97316", slug: "ai-agents-compute-bottleneck", image: "/news/ai-agents-compute-bottleneck.svg" },
-  { title: "تی‌اس‌ام‌سی ۱۰۰ میلیارد دلار دیگر در آریزونا سرمایه‌گذاری می‌کند", summary: "غول تراشه‌سازی تایوانی در مراسم آغاز ساخت پنجمین کارخانهٔ خود در آریزونا، ۱۰۰ میلیارد دلار سرمایه‌گذاری تازه اعلام کرد.", date: "۱۳ آذر ۱۴۰۵", category: "زیرساخت", accent: "#f97316", slug: "tsmc-arizona-100b", image: "/news/tsmc-arizona-100b.svg" },
-  { title: "انویدیا در گزارش تأخیری به تنظیم‌گر، مدیریت ارشد خود را مقصر دانست", summary: "انویدیا گزارش سود سه‌ماههٔ خود را با تأخیر فرستاد و در آن نوشت مدیران ارشد «لحن مناسب از بالا» را تعیین نکرده‌اند.", date: "۱۳ آذر ۱۴۰۵", category: "مدل‌ها", accent: "#06b6d4", slug: "nvidia-sec-filing-huang", image: "/news/nvidia-sec-filing-huang.svg" },
+  { title: "«Exa» ۵۰۰ میلیون دلار در دور D جذب کرد؛ ارزشش در هفت ماه سه برابر شد", summary: "موتور جست‌وجوی ساخته‌شده برای ایجنت‌های هوش مصنوعی، به رهبری Menlo Ventures، ۵۰۰ میلیون دلار جذب کرد و ارزشش به ۷ میلیارد دلار رسید.", date: "۱۹ آذر ۱۴۰۵", category: "استارتاپ‌ها", accent: "#f97316", slug: "exa-500m-series-d-7b", image: "/news/exa-500m-series-d-7b.svg" },
+  { title: "انویدیا در گزارش ۱۰-Q یازده هشدار ریسک تازه داد؛ از کنترل‌های مالی تا زیان موجودی H200", summary: "گزارش سه‌ماهه تأخیری انویدیا نشان می‌دهد برخی ریسک‌ها از «احتمال» به «مشکل موجود» تغییر کرده‌اند.", date: "۱۹ آذر ۱۴۰۵", category: "هوش مصنوعی", accent: "#06b6d4", slug: "nvidia-10q-risk-warnings", image: "/news/nvidia-10q-risk-warnings.svg" },
+  { title: "Mecka دو ماه بعد از دور قبلی، ۱۲۶ میلیون دلار با ارزش ۱٫۴ میلیارد دلار جذب کرد", summary: "شرکت داده آموزش ربات دور C را به رهبری Lightspeed بست و می‌گوید نرخ درآمد سالانه‌اش از ۱۰۰ میلیون دلار گذشته است.", date: "۱۹ آذر ۱۴۰۵", category: "استارتاپ‌ها", accent: "#ef4444", slug: "mecka-126m-series-c", image: "/news/mecka-126m-series-c.svg" },
 ];
 
 export default async function Home() {
