@@ -10,7 +10,7 @@ export function SectionHeader({ eyebrow, title, link }: { eyebrow: string; title
   );
 }
 
-export function PromptCard(props: { title: string; category: string; models: string[]; views: string; copies: string; accent: string; slug?: string; image?: string | null }) {
+export function PromptCard(props: { title: string; category: string; models: string[]; views: string; copies: string; accent: string; slug?: string; href?: string; image?: string | null }) {
   return (
     <article className="prompt-card" style={{ "--accent": props.accent } as React.CSSProperties}>
       <div className="prompt-cover">
@@ -25,7 +25,7 @@ export function PromptCard(props: { title: string; category: string; models: str
           <span><Eye size={15} /> {props.views}</span>
           <span><Copy size={15} /> {props.copies}</span>
         </div>
-        <a className="card-action" href={sitePath(props.slug ? `/content/?type=prompts&slug=${encodeURIComponent(props.slug)}` : "/prompts/market-analysis/")}>مشاهده پرامپت <ArrowLeft size={16} /></a>
+        <a className="card-action" href={props.href ?? sitePath(props.slug ? `/content/?type=prompts&slug=${encodeURIComponent(props.slug)}` : "/prompts/market-analysis/")}>مشاهده پرامپت <ArrowLeft size={16} /></a>
       </div>
     </article>
   );
