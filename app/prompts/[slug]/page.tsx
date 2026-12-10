@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PromptActions from "@/components/PromptActions";
+import RichText from "@/components/RichText";
 import { sitePath } from "@/lib/sitePath";
 import { prompts } from "@/lib/prompts";
 import { absoluteUrl, SITE_NAME } from "@/lib/seo";
@@ -70,7 +71,11 @@ export default async function PromptDetail({ params }: Props) {
             <PromptActions promptText={item.promptText} title={item.title} />
             <section className="prompt-description">
               <h2>چطور از این پرامپت استفاده کنیم؟</h2>
-              <ul>{item.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
+              {item.details.some((detail) => detail.startsWith("## ")) ? (
+                <RichText blocks={item.details} />
+              ) : (
+                <ul>{item.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
+              )}
             </section>
           </article>
           <aside className="prompt-sidebar">

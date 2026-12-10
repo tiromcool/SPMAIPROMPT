@@ -4,6 +4,7 @@ import type { CatalogItem } from "@/lib/catalog";
 import { sitePath } from "@/lib/sitePath";
 import { absoluteUrl, SITE_NAME } from "@/lib/seo";
 import ContentCollection from "@/components/ContentCollection";
+import RichText from "@/components/RichText";
 
 export function DirectoryPage({ title, description, section, items }: { title: string; description: string; section: string; items: CatalogItem[] }) {
   return (
@@ -43,7 +44,7 @@ export function DetailPage({ section, item }: { section: string; item: CatalogIt
           <h1>{item.title}</h1>
           <p className="catalog-summary">{item.summary}</p>
           {item.image && <img className="detail-cover cover-img" src={sitePath(item.image)} alt={item.title} />}
-          <div className="catalog-body">{item.details.map((detail) => <p key={detail}>{detail}</p>)}</div>
+          <div className="catalog-body"><RichText blocks={item.details} /></div>
           <a className="btn btn-secondary" href={sitePath(`/${section}/`)}>بازگشت به فهرست</a>
         </article>
       </main>
